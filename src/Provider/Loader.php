@@ -64,8 +64,11 @@ class Loader
             if (is_dir($file))
             {
                 $result = array_merge($result, $this->files($file));
+
+                continue;
             }
-            elseif (substr($file, -4) === '.php')
+
+            if (substr($file, -4) === '.php')
             {
                 $result[] = $file;
             }

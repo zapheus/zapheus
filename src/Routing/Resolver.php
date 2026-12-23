@@ -18,21 +18,21 @@ class Resolver implements Contract
     /**
      * @var \Zapheus\Contract\Container\Container
      */
-    protected $container;
+    protected $app;
 
     /**
      * @var \Zapheus\Container\ReflectionContainer
      */
-    protected $reflect;
+    protected $self;
 
     /**
-     * @param \Zapheus\Contract\Container\Container $container
+     * @param \Zapheus\Contract\Container\Container $app
      */
-    public function __construct(Container $container)
+    public function __construct(Container $app)
     {
-        $this->container = $container;
+        $this->app = $app;
 
-        $this->reflect = new ReflectionContainer;
+        $this->self = new ReflectionContainer;
     }
 
     /**
@@ -51,7 +51,7 @@ class Resolver implements Contract
             $handler = explode('@', $handler);
         }
 
-        $params = $route->getParams();
+        $reflect = $this->reflect($handler);
 
         if (is_array($handler))
         {
@@ -62,14 +62,9 @@ class Resolver implements Contract
             $method = $handler[1];
 
             $handler = array($this->instance($class), $method);
+        }
 
-            $reflect = new \ReflectionMethod($class, $method);
-        }
-        else
-        {
-            /** @phpstan-ignore-next-line */
-            $reflect = new \ReflectionFunction($handler);
-        }
+        $params = $route->getParams();
 
         $params = $this->parse($reflect, $params);
 
@@ -88,12 +83,12 @@ class Resolver implements Contract
      */
     protected function instance($class)
     {
-        if ($this->container->has($class))
+        if ($this->app->has($class))
         {
-            return $this->container->get($class);
+            return $this->app->get($class);
         }
 
-        return $this->reflect->get($class);
+        return $this->self->get($class);
     }
 
     /**
@@ -126,5 +121,29 @@ class Resolver implements Contract
         }
 
         return $args;
+    }
+
+    /**
+     * Returns the reflection instance from the specified handler.
+     *
+     * @param mixed $handler
+     *
+     * @return \ReflectionFunctionAbstract
+     */
+    protected function reflect($handler)
+    {
+        if (is_array($handler))
+        {
+            /** @var string */
+            $class = $handler[0];
+
+            /** @var string */
+            $method = $handler[1];
+
+            return new \ReflectionMethod($class, $method);
+        }
+
+        /** @phpstan-ignore-next-line */
+        return new \ReflectionFunction($handler);
     }
 }

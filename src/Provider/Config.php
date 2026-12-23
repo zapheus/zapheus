@@ -109,14 +109,12 @@ class Config implements Contract
 
         $root = $keys[0];
 
-        if (isset($this->data[$root]) && is_array($this->data[$root]))
+        if (! isset($this->data[$root]) || ! is_array($this->data[$root]))
         {
-            $this->data[$root] = array_replace_recursive($this->data[$root], $nested);
+            $this->data[$root] = array();
         }
-        else
-        {
-            $this->data[$root] = $nested;
-        }
+
+        $this->data[$root] = array_replace_recursive($this->data[$root], $nested);
 
         return $this;
     }

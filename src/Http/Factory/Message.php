@@ -77,19 +77,24 @@ class Message
         $this->checkIfValidName($name);
 
         /** @var string[] */
-        $items = is_array($value) ? $value : array($value);
+        $items = array($value);
 
-        if (isset($this->headers[$name]))
+        if (is_array($value))
         {
             /** @var string[] */
-            $existing = $this->headers[$name];
+            $items = $value;
+        }
 
-            $this->headers[$name] = array_merge($existing, $items);
-        }
-        else
+        if (! isset($this->headers[$name]))
         {
-            $this->headers[$name] = $items;
+            $this->headers[$name] = array();
         }
+
+        $old = $this->headers[$name];
+
+        $new = array_merge($old, $items);
+
+        $this->headers[$name] = $new;
 
         return $this;
     }

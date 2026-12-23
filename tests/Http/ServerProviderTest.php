@@ -2,12 +2,12 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Zapheus;
 use Zapheus\Container\Container;
 use Zapheus\Fixture\Http\Middlewares\JsonMiddleware;
 use Zapheus\Fixture\Http\Middlewares\LastMiddleware;
-use Zapheus\Provider\Configuration;
+use Zapheus\Provider\Config;
 use Zapheus\Testcase;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus
@@ -57,7 +57,7 @@ class ServerProviderTest extends Testcase
      */
     protected function doSetUp()
     {
-        $config = new Configuration;
+        $config = new Config;
 
         $app = new Container;
 

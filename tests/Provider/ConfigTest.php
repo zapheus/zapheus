@@ -9,7 +9,7 @@ use Zapheus\Testcase;
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class ConfigurationTest extends Testcase
+class ConfigTest extends Testcase
 {
     /**
      * @var \Zapheus\Contract\Provider\Config
@@ -159,7 +159,7 @@ class ConfigurationTest extends Testcase
     {
         $actual = $this->self->set('', 'value');
 
-        $this->assertInstanceOf('Zapheus\Provider\Configuration', $actual);
+        $this->assertInstanceOf('Zapheus\Provider\Config', $actual);
     }
 
     /**
@@ -168,7 +168,7 @@ class ConfigurationTest extends Testcase
     public function test_passed_if_flatten_skips_non_string_key()
     {
         /** @phpstan-ignore-next-line */
-        $config = new Configuration(array(0 => 'skipped'));
+        $config = new Config(array(0 => 'skipped'));
 
         $actual = $config->all(true);
 
@@ -184,6 +184,6 @@ class ConfigurationTest extends Testcase
 
         $data['user']['name'] = 'Rougin';
 
-        $this->self = new Configuration($data);
+        $this->self = new Config($data);
     }
 }

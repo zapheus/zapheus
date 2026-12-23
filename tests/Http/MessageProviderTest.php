@@ -2,10 +2,10 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Zapheus;
 use Zapheus\Container\Container;
-use Zapheus\Provider\Configuration;
+use Zapheus\Provider\Config;
 use Zapheus\Testcase;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus
@@ -17,7 +17,7 @@ class MessageProviderTest extends Testcase
     /**
      * @var \Zapheus\Contract\Container\Writable
      */
-    protected $container;
+    protected $app;
 
     /**
      * @var \Zapheus\Contract\Provider\Provider
@@ -29,10 +29,10 @@ class MessageProviderTest extends Testcase
      */
     public function test_passed_if_request_is_registered()
     {
-        $container = $this->self->register($this->container);
+        $app = $this->self->register($this->app);
 
         /** @var \Zapheus\Contract\Http\Message\Request */
-        $request = $container->get(Zapheus::REQUEST);
+        $request = $app->get(Zapheus::REQUEST);
 
         $expect = 'roug.in';
 
@@ -48,8 +48,9 @@ class MessageProviderTest extends Testcase
      */
     protected function doSetUp()
     {
-        $config    = new Configuration;
-        $container = new Container;
+        $config = new Config;
+
+        $app = new Container;
 
         $server = array();
 
@@ -60,9 +61,9 @@ class MessageProviderTest extends Testcase
 
         $config->set('app.http.server', $server);
 
-        $container->set(MessageProvider::CONFIG, $config);
+        $app->set(MessageProvider::CONFIG, $config);
 
-        $this->container = $container;
+        $this->app = $app;
 
         $this->self = new MessageProvider;
     }

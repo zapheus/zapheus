@@ -9,7 +9,7 @@ use Zapheus\Contract\Http\Message\Response;
 use Zapheus\Contract\Http\Server\Handler;
 use Zapheus\Contract\Provider\Provider;
 use Zapheus\Http\Server\RoutingHandler;
-use Zapheus\Provider\Configuration;
+use Zapheus\Provider\Config;
 
 /**
  * @package Zapheus
@@ -74,7 +74,7 @@ class Zapheus implements Handler, Writable
         // Force "$data" to become an array -------
         $items = is_array($data) ? $data : array();
 
-        $config = new Configuration($items);
+        $config = new Config($items);
         // ----------------------------------------
 
         if (is_string($data))
@@ -139,7 +139,7 @@ class Zapheus implements Handler, Writable
 
         if (! $container->has(Provider::CONFIG))
         {
-            $config = new Configuration;
+            $config = new Config;
 
             $container->set(Provider::CONFIG, $config);
         }

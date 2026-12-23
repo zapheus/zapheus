@@ -9,7 +9,7 @@ use Zapheus\Contract\Provider\Config as Contract;
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class Configuration implements Contract
+class Config implements Contract
 {
     /**
      * @var array<string, mixed>

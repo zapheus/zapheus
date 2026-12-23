@@ -3,7 +3,7 @@
 namespace Zapheus\Renderer;
 
 use Zapheus\Container\Container;
-use Zapheus\Provider\Configuration;
+use Zapheus\Provider\Config;
 use Zapheus\Testcase;
 
 /**
@@ -47,7 +47,7 @@ class RendererProviderTest extends Testcase
      */
     protected function doSetUp()
     {
-        $config = new Configuration;
+        $config = new Config;
 
         $app = new Container;
 

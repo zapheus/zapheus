@@ -71,11 +71,12 @@ class Zapheus implements Handler, Writable
      */
     public function config($data)
     {
-        // Force "$data" to become an array -------
-        $items = is_array($data) ? $data : array();
+        $config = new Config;
 
-        $config = new Config($items);
-        // ----------------------------------------
+        if (is_array($data))
+        {
+            $config->setData($data);
+        }
 
         if (is_string($data))
         {

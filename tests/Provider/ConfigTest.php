@@ -19,18 +19,6 @@ class ConfigTest extends Testcase
     /**
      * @return void
      */
-    public function test_passed_if_all_config_is_dotified()
-    {
-        $expect = array('user.name' => 'Rougin');
-
-        $actual = $this->self->all(true);
-
-        $this->assertEquals($expect, $actual);
-    }
-
-    /**
-     * @return void
-     */
     public function test_passed_if_all_config_is_returned()
     {
         $expect = array('user' => array('name' => 'Rougin'));
@@ -48,6 +36,22 @@ class ConfigTest extends Testcase
         $expect = 'Rougin';
 
         $actual = $this->self->get('user.name');
+
+        $this->assertEquals($expect, $actual);
+    }
+
+    /**
+     * @return void
+     */
+    public function test_passed_if_config_loads_from_file()
+    {
+        $expect = 'Zapheus Framework';
+
+        $path = str_replace('Provider', 'Fixture', __DIR__) . '/Config/App.php';
+
+        $this->self->load($path);
+
+        $actual = $this->self->get('app.app_name');
 
         $this->assertEquals($expect, $actual);
     }
@@ -101,13 +105,13 @@ class ConfigTest extends Testcase
     /**
      * @return void
      */
-    public function test_passed_if_default_dotified_returned()
+    public function test_passed_if_data_is_set()
     {
-        $expect = array('user.paths' => array());
+        $expect = array('framework' => 'Zapheus');
 
-        $this->self->set('app.user.paths', array());
+        $this->self->setData($expect);
 
-        $actual = $this->self->get('app', array(), true);
+        $actual = $this->self->all();
 
         $this->assertEquals($expect, $actual);
     }
@@ -165,25 +169,10 @@ class ConfigTest extends Testcase
     /**
      * @return void
      */
-    public function test_passed_if_flatten_skips_non_string_key()
-    {
-        /** @phpstan-ignore-next-line */
-        $config = new Config(array(0 => 'skipped'));
-
-        $actual = $config->all(true);
-
-        $this->assertEquals(array(), $actual);
-    }
-
-    /**
-     * @return void
-     */
     protected function doSetUp()
     {
-        $data = array('user' => array());
+        $this->self = new Config;
 
-        $data['user']['name'] = 'Rougin';
-
-        $this->self = new Config($data);
+        $this->self->setData(array('user' => array('name' => 'Rougin')));
     }
 }

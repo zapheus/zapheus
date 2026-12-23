@@ -17,27 +17,12 @@ class Config implements Contract
     protected $data = array();
 
     /**
-     * @param array<string, mixed> $data
-     */
-    public function __construct(array $data = array())
-    {
-        $this->data = $data;
-    }
-
-    /**
      * Returns all the stored configurations.
-     *
-     * @param boolean $dotify
      *
      * @return array<string, mixed>
      */
-    public function all($dotify = false)
+    public function all()
     {
-        if ($dotify)
-        {
-            return $this->flatten($this->data);
-        }
-
         return $this->data;
     }
 
@@ -46,78 +31,45 @@ class Config implements Contract
      *
      * @param string     $key
      * @param mixed|null $default
-     * @param boolean    $dotify
      *
      * @return mixed
      */
-    public function get($key, $default = null, $dotify = false)
+    public function get($key, $default = null)
     {
-        $items = $this->data;
+        $data = $this->data;
 
-        $keys = array_filter(explode('.', $key));
-
-        foreach ($keys as $index)
+        foreach (array_filter(explode('.', $key)) as $index)
         {
-            if (! is_array($items))
+            if (! is_array($data) || ! array_key_exists($index, $data))
             {
                 return $default;
             }
 
-            if (! array_key_exists($index, $items))
-            {
-                return $default;
-            }
-
-            $items = $items[$index];
+            $data = $data[$index];
         }
 
-        if ($items === null)
-        {
-            return $default;
-        }
-
-        if ($dotify && is_array($items))
-        {
-            return $this->flatten($items);
-        }
-
-        return $items;
+        return $data !== null ? $data : $default;
     }
 
     /**
-     * Loads an array of values from a specified file or directory.
+     * Loads the configuration data from the specified path.
      *
      * @param string $path
      *
-     * @return void
+     * @return self
      */
     public function load($path)
     {
-        $data = array();
+        $loader = new Loader;
 
-        $items = array($path);
+        $items = $loader->load($path);
 
-        if (substr($path, -4) !== '.php')
+        foreach ($items as $key => $value)
         {
-            $dir = new \RecursiveDirectoryIterator($path);
-
-            $item = new \RecursiveIteratorIterator($dir);
-
-            $regex = '/^.+\.php$/i';
-
-            $regex = new \RegexIterator($item, $regex, 1);
-
-            $items = array_keys(iterator_to_array($regex));
+            $this->set($key, $value);
         }
 
-        foreach ($items as $item)
-        {
-            $name = $this->rename($item, $path);
-
-            $data = require $item;
-
-            $this->set($name, $data);
-        }
+        return $this;
     }
 
     /**
@@ -130,7 +82,9 @@ class Config implements Contract
      */
     public function set($key, $value)
     {
-        $keys = array_values(array_filter(explode('.', $key)));
+        $keys = explode('.', $key);
+
+        $keys = array_values(array_filter($keys));
 
         $count = count($keys);
 
@@ -168,60 +122,16 @@ class Config implements Contract
     }
 
     /**
-     * Converts a nested associative array into dot notation.
+     * Sets the whole configuration data.
      *
-     * @param mixed[] $data
-     * @param string  $prefix
+     * @param array<string, mixed> $data
      *
-     * @return array<string, mixed>
+     * @return self
      */
-    protected function flatten(array $data, $prefix = '')
+    public function setData(array $data)
     {
-        $result = array();
+        $this->data = $data;
 
-        foreach ($data as $key => $value)
-        {
-            if (! is_string($key))
-            {
-                continue;
-            }
-
-            $path = $prefix === '' ? $key : $prefix . '.' . $key;
-
-            if (is_array($value) && empty($value) === false)
-            {
-                $items = $this->flatten($value, $path);
-
-                foreach ($items as $k => $v)
-                {
-                    $result[$k] = $v;
-                }
-            }
-            else
-            {
-                $result[$path] = $value;
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * Renames the item into a dot notation one.
-     *
-     * @param string $item
-     * @param string $path
-     *
-     * @return string
-     */
-    protected function rename($item, $path)
-    {
-        $name = str_replace($path, '', $item);
-
-        $name = str_replace(array('\\', '/'), '.', $name);
-
-        $name = substr($name, 1);
-
-        return basename(strtolower($name), '.php');
+        return $this;
     }
 }

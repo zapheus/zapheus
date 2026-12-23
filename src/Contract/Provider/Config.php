@@ -12,29 +12,26 @@ interface Config
     /**
      * Returns all the stored configurations.
      *
-     * @param boolean $dotify
-     *
      * @return array<string, mixed>
      */
-    public function all($dotify = false);
+    public function all();
 
     /**
      * Returns the value from the specified key.
      *
      * @param string     $key
      * @param mixed|null $default
-     * @param boolean    $dotify
      *
      * @return mixed
      */
-    public function get($key, $default = null, $dotify = false);
+    public function get($key, $default = null);
 
     /**
-     * Loads an array of values from a specified file or directory.
+     * Loads the configuration data from the specified path.
      *
      * @param string $path
      *
-     * @return void
+     * @return self
      */
     public function load($path);
 
@@ -47,4 +44,13 @@ interface Config
      * @return self
      */
     public function set($key, $value);
+
+    /**
+     * Sets the whole configuration data.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return self
+     */
+    public function setData(array $data);
 }

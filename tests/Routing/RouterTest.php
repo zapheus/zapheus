@@ -32,29 +32,6 @@ class RouterTest extends Testcase
     /**
      * @return void
      */
-    public function test_passed_if_routes_are_returned()
-    {
-        $expect = 10;
-
-        $this->self->connect('/', 'HailController@greet');
-        $this->self->delete('/', 'HailController@greet');
-        $this->self->get('/', 'HailController@greet');
-        $this->self->head('/', 'HailController@greet');
-        $this->self->options('/', 'HailController@greet');
-        $this->self->patch('/', 'HailController@greet');
-        $this->self->post('/', 'HailController@greet');
-        $this->self->purge('/', 'HailController@greet');
-        $this->self->put('/', 'HailController@greet');
-        $this->self->trace('/', 'HailController@greet');
-
-        $actual = $this->self->routes();
-
-        $this->assertCount($expect, $actual);
-    }
-
-    /**
-     * @return void
-     */
     public function test_passed_if_route_is_added_with_callable()
     {
         $callback = function ()
@@ -98,6 +75,26 @@ class RouterTest extends Testcase
     /**
      * @return void
      */
+    public function test_passed_if_route_is_added_with_namespace()
+    {
+        $this->self->setNamespace('Zapheus\Fixture\Http\Controllers');
+
+        $this->self->get('/test', 'HailController@greet');
+
+        $expect = 'Zapheus\Fixture\Http\Controllers\HailController@greet';
+
+        $routes = $this->self->routes();
+
+        $route = $routes[0];
+
+        $actual = $route->getHandler();
+
+        $this->assertEquals($expect, $actual);
+    }
+
+    /**
+     * @return void
+     */
     public function test_passed_if_route_is_added_with_single()
     {
         $class = 'Zapheus\Fixture\Http\Middlewares\JsonMiddleware';
@@ -118,21 +115,24 @@ class RouterTest extends Testcase
     /**
      * @return void
      */
-    public function test_passed_if_route_is_added_with_namespace()
+    public function test_passed_if_routes_are_returned()
     {
-        $this->self->setNamespace('Zapheus\Fixture\Http\Controllers');
+        $expect = 10;
 
-        $this->self->get('/test', 'HailController@greet');
+        $this->self->connect('/', 'HailController@greet');
+        $this->self->delete('/', 'HailController@greet');
+        $this->self->get('/', 'HailController@greet');
+        $this->self->head('/', 'HailController@greet');
+        $this->self->options('/', 'HailController@greet');
+        $this->self->patch('/', 'HailController@greet');
+        $this->self->post('/', 'HailController@greet');
+        $this->self->purge('/', 'HailController@greet');
+        $this->self->put('/', 'HailController@greet');
+        $this->self->trace('/', 'HailController@greet');
 
-        $expect = 'Zapheus\Fixture\Http\Controllers\HailController@greet';
+        $actual = $this->self->routes();
 
-        $routes = $this->self->routes();
-
-        $route = $routes[0];
-
-        $actual = $route->getHandler();
-
-        $this->assertEquals($expect, $actual);
+        $this->assertCount($expect, $actual);
     }
 
     /**

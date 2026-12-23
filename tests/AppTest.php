@@ -30,51 +30,6 @@ class AppTest extends Testcase
     protected $self;
 
     /**
-     * @param object $instance
-     *
-     * @return false|string
-     */
-    protected function define($instance)
-    {
-        $class = get_class($instance);
-
-        $this->self->set($class, $instance);
-
-        return $class;
-    }
-
-    /**
-     * @param string $method
-     * @param string $uri
-     *
-     * @return \Zapheus\Zapheus
-     */
-    protected function request($method, $uri)
-    {
-        $interface = Zapheus::REQUEST;
-
-        // Simulate data as $_SERVER ----------
-        $server = array('REQUEST_URI' => $uri);
-
-        $server['REQUEST_METHOD'] = $method;
-
-        $server['SERVER_NAME'] = 'roug.in';
-
-        $server['SERVER_PORT'] = '8000';
-        // ------------------------------------
-
-        $factory = new RequestFactory;
-
-        $factory->withServerParams($server);
-
-        $request = $factory->make();
-
-        $this->self->set($interface, $request);
-
-        return $this->self;
-    }
-
-    /**
      * @runInSeparateProcess
      *
      * @return void
@@ -304,6 +259,20 @@ class AppTest extends Testcase
     }
 
     /**
+     * @param object $instance
+     *
+     * @return false|string
+     */
+    protected function define($instance)
+    {
+        $class = get_class($instance);
+
+        $this->self->set($class, $instance);
+
+        return $class;
+    }
+
+    /**
      * @return void
      */
     protected function doSetUp()
@@ -371,5 +340,36 @@ class AppTest extends Testcase
 
         $this->self->set($class, $response);
         // -------------------------------------------------
+    }
+
+    /**
+     * @param string $method
+     * @param string $uri
+     *
+     * @return \Zapheus\Zapheus
+     */
+    protected function request($method, $uri)
+    {
+        $interface = Zapheus::REQUEST;
+
+        // Simulate data as $_SERVER ----------
+        $server = array('REQUEST_URI' => $uri);
+
+        $server['REQUEST_METHOD'] = $method;
+
+        $server['SERVER_NAME'] = 'roug.in';
+
+        $server['SERVER_PORT'] = '8000';
+        // ------------------------------------
+
+        $factory = new RequestFactory;
+
+        $factory->withServerParams($server);
+
+        $request = $factory->make();
+
+        $this->self->set($interface, $request);
+
+        return $this->self;
     }
 }

@@ -18,7 +18,7 @@ use Zapheus\Provider\Configuration;
  */
 class Application implements Handler, Writable
 {
-    const CONFIG = 'Zapheus\Contract\Provider\Configuration';
+    const CONFIG = 'Zapheus\Contract\Provider\Config';
 
     const DISPATCHER = 'Zapheus\Contract\Routing\Dispatcher';
 

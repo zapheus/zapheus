@@ -7,7 +7,7 @@ namespace Zapheus\Contract\Provider;
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-interface Configuration
+interface Config
 {
     /**
      * Returns all the stored configurations.

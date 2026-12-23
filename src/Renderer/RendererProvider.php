@@ -36,7 +36,7 @@ class RendererProvider implements Provider
      */
     public function register(Writable $container)
     {
-        /** @var \Zapheus\Contract\Provider\Configuration */
+        /** @var \Zapheus\Contract\Provider\Config */
         $config = $container->get(self::CONFIG);
 
         /** @var string|string[] */

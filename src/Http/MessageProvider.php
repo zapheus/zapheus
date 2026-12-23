@@ -35,7 +35,7 @@ class MessageProvider implements Provider
 
         $response = new Response;
 
-        /** @var \Zapheus\Contract\Provider\Configuration */
+        /** @var \Zapheus\Contract\Provider\Config */
         $config = $container->get(Application::CONFIG);
 
         /** @var array<string, array<string, string[]>> */

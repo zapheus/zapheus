@@ -57,7 +57,7 @@ class RoutingProvider implements Provider
             return $container->set($class, $dispatch);
         }
 
-        /** @var \Zapheus\Contract\Provider\Configuration */
+        /** @var \Zapheus\Contract\Provider\Config */
         $config = $container->get(self::CONFIG);
 
         $default = $this->getRouter();

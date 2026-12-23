@@ -2,7 +2,7 @@
 
 namespace Zapheus\Provider;
 
-use Zapheus\Contract\Provider\Configuration as Contract;
+use Zapheus\Contract\Provider\Config as Contract;
 
 /**
  * @package Zapheus

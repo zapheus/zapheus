@@ -12,7 +12,7 @@ use Zapheus\Testcase;
 class ConfigurationTest extends Testcase
 {
     /**
-     * @var \Zapheus\Contract\Provider\Configuration
+     * @var \Zapheus\Contract\Provider\Config
      */
     protected $self;
 

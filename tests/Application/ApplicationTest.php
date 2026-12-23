@@ -69,7 +69,7 @@ class ApplicationTest extends Testcase
 
         $app->config(array('framework' => 'Zapheus'));
 
-        /** @var \Zapheus\Contract\Provider\Configuration */
+        /** @var \Zapheus\Contract\Provider\Config */
         $config = $app->get(ServerProvider::CONFIG);
 
         $expect = 'Zapheus';
@@ -88,7 +88,7 @@ class ApplicationTest extends Testcase
 
         $app->config(__DIR__ . '/../Fixture/Config');
 
-        /** @var \Zapheus\Contract\Provider\Configuration */
+        /** @var \Zapheus\Contract\Provider\Config */
         $config = $app->get(ServerProvider::CONFIG);
 
         $expect = 'Zapheus Framework';

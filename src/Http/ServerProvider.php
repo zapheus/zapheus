@@ -38,7 +38,7 @@ class ServerProvider implements Provider
     {
         $class = Application::MIDDLEWARE;
 
-        /** @var \Zapheus\Contract\Provider\Configuration */
+        /** @var \Zapheus\Contract\Provider\Config */
         $config = $container->get(Provider::CONFIG);
 
         $items = $this->items;

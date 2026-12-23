@@ -11,7 +11,7 @@ use Zapheus\Contract\Container\Writable;
  */
 interface Provider
 {
-    const CONFIG = 'Zapheus\Contract\Provider\Configuration';
+    const CONFIG = 'Zapheus\Contract\Provider\Config';
 
     /**
      * Registers the bindings in the container.

@@ -128,7 +128,7 @@ All interfaces have been moved to the `Zapheus\Contract\*` namespace and the `In
 | `Zapheus\Container\ContainerInterface` | `Zapheus\Contract\Container\Container` |
 | `Zapheus\Container\WritableInterface` | `Zapheus\Contract\Container\Writable` |
 | `Zapheus\Provider\ProviderInterface` | `Zapheus\Contract\Provider\Provider` |
-| `Zapheus\Provider\ConfigurationInterface` | `Zapheus\Contract\Provider\Configuration` |
+| `Zapheus\Provider\ConfigurationInterface` | `Zapheus\Contract\Provider\Config` |
 | `Zapheus\Routing\RouterInterface` | `Zapheus\Contract\Routing\Router` |
 | `Zapheus\Routing\RouteInterface` | `Zapheus\Contract\Routing\Route` |
 | `Zapheus\Routing\ResolverInterface` | `Zapheus\Contract\Routing\Resolver` |

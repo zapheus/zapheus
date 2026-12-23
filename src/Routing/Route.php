@@ -53,7 +53,17 @@ class Route implements Contract
 
         $this->params = $params;
 
-        $this->uri = $uri[0] !== '/' ? '/' . $uri : $uri;
+        if ($uri === '')
+        {
+            $uri = '/';
+        }
+
+        if ($uri[0] !== '/')
+        {
+            $uri = '/' . $uri;
+        }
+
+        $this->uri = $uri;
     }
 
     /**

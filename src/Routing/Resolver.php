@@ -119,7 +119,7 @@ class Resolver implements Contract
                 $args[$name] = $param->getDefaultValue();
             }
 
-            if ($params[$name])
+            if (array_key_exists($name, $params))
             {
                 $args[$name] = $params[$name];
             }

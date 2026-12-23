@@ -128,6 +128,35 @@ class ResolverTest extends Testcase
     /**
      * @return void
      */
+    public function test_passed_if_falsy_route_param_is_resolved()
+    {
+        $factory = new RouteFactory;
+
+        $factory->setMethod('GET');
+
+        $factory->setUri('/user/{id}');
+
+        $factory->setParams(array('id' => '0'));
+
+        $cb = function ($id = 'fallback')
+        {
+            return $id;
+        };
+
+        $factory->setHandler($cb);
+
+        $route = $factory->make();
+
+        $expect = '0';
+
+        $actual = $this->self->resolve($route);
+
+        $this->assertEquals($expect, $actual);
+    }
+
+    /**
+     * @return void
+     */
     public function test_passed_if_route_handler_is_resolved()
     {
         $factory = new RouteFactory;
@@ -153,6 +182,43 @@ class ResolverTest extends Testcase
         $actual = $this->self->resolve($route);
 
         $this->assertEquals($expect, $actual);
+    }
+
+    /**
+     * @return void
+     */
+    public function test_passed_if_unmatched_param_has_no_notice()
+    {
+        $level = error_reporting(E_ALL);
+
+        $this->error = null;
+
+        set_error_handler(array($this, 'catchError'));
+
+        $factory = new RouteFactory;
+
+        $factory->setMethod('GET');
+
+        $factory->setUri('/user');
+
+        $cb = function ($id = 'fallback')
+        {
+            return $id;
+        };
+
+        $factory->setHandler($cb);
+
+        $route = $factory->make();
+
+        $actual = $this->self->resolve($route);
+
+        restore_error_handler();
+
+        error_reporting($level);
+
+        $this->assertNull($this->error);
+
+        $this->assertEquals('fallback', $actual);
     }
 
     /**

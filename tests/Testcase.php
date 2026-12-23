@@ -14,6 +14,26 @@ use LegacyPHPUnit\TestCase as Legacy;
 class Testcase extends Legacy
 {
     /**
+     * @var string|null
+     */
+    protected $error = null;
+
+    /**
+     * Catches the message of a triggered error.
+     *
+     * @param integer $severity
+     * @param string  $message
+     *
+     * @return boolean
+     */
+    public function catchError($severity, $message)
+    {
+        $this->error = $message;
+
+        return true;
+    }
+
+    /**
      * @param string $exception
      *
      * @return void

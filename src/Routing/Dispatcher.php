@@ -36,7 +36,15 @@ class Dispatcher implements Contract
      */
     public function dispatch($method, $uri)
     {
-        $uri = $uri[0] !== '/' ? '/' . $uri : $uri;
+        if ($uri === '')
+        {
+            $uri = '/';
+        }
+
+        if ($uri[0] !== '/')
+        {
+            $uri = '/' . $uri;
+        }
 
         if (($result = $this->match($method, $uri)) === null)
         {

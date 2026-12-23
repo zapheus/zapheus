@@ -1,7 +1,7 @@
 {
   "name": "zapheus/zapheus",
-  "description": "An independent and framework-friendly PHP micro-framework.",
-  "keywords": ["interoperable", "micro-framework", "php library", "zapheus"],
+  "description": "A friendly PHP micro-framework.",
+  "keywords": ["friendly", "php", "micro-framework"],
   "homepage": "https://roug.in/zapheus",
   "license": "MIT",
   "authors":

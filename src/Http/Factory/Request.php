@@ -24,7 +24,7 @@ class Request extends Message
     protected $cookies = array();
 
     /**
-     * @var array<string, mixed>|object|null
+     * @var array<string, mixed>
      */
     protected $data = array();
 
@@ -194,20 +194,12 @@ class Request extends Message
     /**
      * Return an instance with the specified body parameters.
      *
-     * @param array<string, mixed>|object|null $data
+     * @param array<string, mixed> $data
      *
      * @return self
-     * @throws \InvalidArgumentException
      */
-    public function withParsedBody($data)
+    public function withParsedBody(array $data)
     {
-        if (! $this->isValidParsedBody($data))
-        {
-            $text = 'Parsed body must be null, an array, or an object.';
-
-            throw new \InvalidArgumentException($text);
-        }
-
         $this->data = $data;
 
         return $this;
@@ -343,17 +335,5 @@ class Request extends Message
         $text = 'Each file must be implemented in "' . $name . '".';
 
         throw new \InvalidArgumentException($text);
-    }
-
-    /**
-     * Checks if the specified data is a valid parsed body type.
-     *
-     * @param mixed $data
-     *
-     * @return boolean
-     */
-    protected function isValidParsedBody($data)
-    {
-        return is_null($data) || is_array($data) || is_object($data);
     }
 }

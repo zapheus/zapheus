@@ -24,7 +24,7 @@ class Request extends Message implements Contract
     protected $cookies = array();
 
     /**
-     * @var array<string, mixed>|object|null
+     * @var array<string, mixed>
      */
     protected $data = array();
 
@@ -63,14 +63,14 @@ class Request extends Message implements Contract
      * @param string                                               $target
      * @param array<string, string>                                $server
      * @param array<string, string>                                $cookies
-     * @param array<string, mixed>|object|null                     $data
+     * @param array<string, mixed>                                 $data
      * @param array<string, \Zapheus\Contract\Http\Message\File[]> $files
      * @param array<string, mixed>                                 $queries
      * @param array<string, mixed>                                 $attributes
      * @param array<string, string[]>                              $headers
      * @param string                                               $version
      */
-    public function __construct($method, $target, array $server = array(), array $cookies = array(), $data = null, array $files = array(), array $queries = array(), array $attributes = array(), array $headers = array(), $version = '1.1')
+    public function __construct($method, $target, array $server = array(), array $cookies = array(), array $data = array(), array $files = array(), array $queries = array(), array $attributes = array(), array $headers = array(), $version = '1.1')
     {
         parent::__construct($headers, $version);
 
@@ -123,15 +123,14 @@ class Request extends Message implements Contract
      * Retrieve a single derived request attribute.
      *
      * @param string $name
-     * @param mixed  $default
      *
      * @return mixed
      */
-    public function getAttribute($name, $default = null)
+    public function getAttribute($name)
     {
         if (! isset($this->attributes[$name]))
         {
-            return $default;
+            return null;
         }
 
         return $this->attributes[$name];
@@ -170,7 +169,7 @@ class Request extends Message implements Contract
     /**
      * Retrieve any parameters provided in the request body.
      *
-     * @return array<string, mixed>|object|null
+     * @return array<string, mixed>
      */
     public function getParsedBody()
     {

@@ -61,7 +61,7 @@ interface Request extends Message
     /**
      * Retrieve any parameters provided in the request body.
      *
-     * @return array<string, mixed>|object|null
+     * @return array<string, mixed>
      */
     public function getParsedBody();
 
@@ -76,9 +76,8 @@ interface Request extends Message
      * Retrieve a single derived request attribute.
      *
      * @param string $name
-     * @param mixed  $default
      *
      * @return mixed
      */
-    public function getAttribute($name, $default = null);
+    public function getAttribute($name);
 }

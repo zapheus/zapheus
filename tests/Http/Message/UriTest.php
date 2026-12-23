@@ -126,7 +126,7 @@ class UriTest extends Testcase
     {
         $expect = 'username';
 
-        $this->self->withUserInfo($expect);
+        $this->self->withUserInfo($expect, '');
 
         $actual = $this->self->make()->getUserInfo();
 

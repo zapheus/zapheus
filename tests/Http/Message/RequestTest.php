@@ -21,17 +21,6 @@ class RequestTest extends Testcase
     /**
      * @return void
      */
-    public function test_failed_if_body_is_invalid_type()
-    {
-        $this->doExpectException('InvalidArgumentException');
-
-        /** @phpstan-ignore-next-line */
-        $this->self->withParsedBody('string');
-    }
-
-    /**
-     * @return void
-     */
     public function test_failed_if_method_is_empty()
     {
         $this->doExpectException('InvalidArgumentException');

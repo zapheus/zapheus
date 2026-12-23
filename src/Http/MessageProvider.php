@@ -50,7 +50,7 @@ class MessageProvider implements Provider
 
         $factory->withCookieParams($cookieItems);
 
-        /** @var array<string, mixed>|object|null */
+        /** @var array<string, mixed> */
         $parsed = $config->get('app.http.post', $_POST);
 
         $factory->withParsedBody($parsed);

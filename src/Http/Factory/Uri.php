@@ -205,12 +205,12 @@ class Uri
     /**
      * Return an instance with the specified user information.
      *
-     * @param string      $user
-     * @param string|null $password
+     * @param string $user
+     * @param string $password
      *
      * @return self
      */
-    public function withUserInfo($user, $password = null)
+    public function withUserInfo($user, $password)
     {
         $this->user = $user;
 

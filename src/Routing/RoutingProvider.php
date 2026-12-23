@@ -2,7 +2,7 @@
 
 namespace Zapheus\Routing;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Provider\Provider;
 use Zapheus\Contract\Routing\Router as Contract;
@@ -43,7 +43,7 @@ class RoutingProvider implements Provider
      */
     public function register(Writable $container)
     {
-        $name = Application::ROUTER;
+        $name = Zapheus::ROUTER;
 
         if ($container->has($name))
         {
@@ -52,7 +52,7 @@ class RoutingProvider implements Provider
 
             $dispatch = new Dispatcher($router);
 
-            $class = Application::DISPATCHER;
+            $class = Zapheus::DISPATCHER;
 
             return $container->set($class, $dispatch);
         }
@@ -75,7 +75,7 @@ class RoutingProvider implements Provider
 
         $dispatch = new Dispatcher($router);
 
-        $class = Application::DISPATCHER;
+        $class = Zapheus::DISPATCHER;
 
         return $container->set($class, $dispatch);
     }

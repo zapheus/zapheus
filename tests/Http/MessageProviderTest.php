@@ -2,7 +2,7 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Container\Container;
 use Zapheus\Provider\Configuration;
 use Zapheus\Testcase;
@@ -32,7 +32,7 @@ class MessageProviderTest extends Testcase
         $container = $this->self->register($this->container);
 
         /** @var \Zapheus\Contract\Http\Message\Request */
-        $request = $container->get(Application::REQUEST);
+        $request = $container->get(Zapheus::REQUEST);
 
         $expect = 'roug.in';
 

@@ -2,7 +2,7 @@
 
 namespace Zapheus\Http\Server;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Http\Message\Request;
 use Zapheus\Contract\Http\Message\Response;
@@ -47,7 +47,7 @@ class ResolverHandler implements Handler
      */
     public function handle(Request $request)
     {
-        $class = Application::RESOLVER;
+        $class = Zapheus::RESOLVER;
 
         if ($this->container->has($class))
         {
@@ -60,7 +60,7 @@ class ResolverHandler implements Handler
         }
 
         // Set the HTTP request to the container ---
-        $class = Application::REQUEST;
+        $class = Zapheus::REQUEST;
 
         $this->container->set($class, $request);
         // -----------------------------------------
@@ -81,7 +81,7 @@ class ResolverHandler implements Handler
      */
     protected function response($result)
     {
-        $class = Application::RESPONSE;
+        $class = Zapheus::RESPONSE;
 
         /** @var \Zapheus\Contract\Http\Message\Response */
         $response = $this->container->get($class);

@@ -4,13 +4,16 @@ All notable changes to `Zapheus` will be documented in this file.
 
 ## 0.2.0 - Unreleased
 
+> [!CAUTION]
+> This will break your application if upgrading from `v0.1.0` release.
+
 ### Added
-- `getContainer` in `Application`
+- `getContainer` in `Zapheus`
 - HTTP factories in `Http\Factory`
 
 ### Changed
-- `Application::run` returns `Stream` not `string`
-- `Application` implements `Handler`, `Writable`
+- `Zapheus::run` returns `Stream` not `string`
+- `Zapheus` implements `Handler`, `Writable`
 - Message - Conformed to [PSR standards](https://www.php-fig.org/psr/psr-7)
 - Moved interfaces to `Zapheus\Contract`
 - Routing - `Dispatcher` accepts `Router`

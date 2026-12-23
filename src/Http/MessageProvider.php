@@ -2,7 +2,7 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Provider\Provider;
 use Zapheus\Http\Factory\File;
@@ -16,9 +16,9 @@ use Zapheus\Http\Factory\Response;
  */
 class MessageProvider implements Provider
 {
-    const REQUEST = Application::REQUEST;
+    const REQUEST = Zapheus::REQUEST;
 
-    const RESPONSE = Application::RESPONSE;
+    const RESPONSE = Zapheus::RESPONSE;
 
     /**
      * Registers the bindings in the container.
@@ -36,7 +36,7 @@ class MessageProvider implements Provider
         $response = new Response;
 
         /** @var \Zapheus\Contract\Provider\Config */
-        $config = $container->get(Application::CONFIG);
+        $config = $container->get(Zapheus::CONFIG);
 
         /** @var array<string, array<string, string[]>> */
         $fileItems = $config->get('app.http.uploaded', $_FILES);
@@ -67,7 +67,7 @@ class MessageProvider implements Provider
 
         $container->set(self::REQUEST, $factory->make());
 
-        $class = Application::RESPONSE;
+        $class = Zapheus::RESPONSE;
 
         return $container->set($class, $response->make());
     }

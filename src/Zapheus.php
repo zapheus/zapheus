@@ -16,7 +16,7 @@ use Zapheus\Provider\Configuration;
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class Application implements Handler, Writable
+class Zapheus implements Handler, Writable
 {
     const CONFIG = 'Zapheus\Contract\Provider\Config';
 

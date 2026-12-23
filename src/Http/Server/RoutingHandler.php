@@ -2,7 +2,7 @@
 
 namespace Zapheus\Http\Server;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Http\Message\Request;
 use Zapheus\Contract\Http\Server\Handler;
@@ -64,7 +64,7 @@ class RoutingHandler implements Handler
      */
     protected function dispatch(Request $request)
     {
-        $attr = Application::ROUTE_ATTRIBUTE;
+        $attr = Zapheus::ROUTE_ATTRIBUTE;
 
         $route = $request->getAttribute($attr);
 
@@ -73,7 +73,7 @@ class RoutingHandler implements Handler
             return $route;
         }
 
-        $class = Application::DISPATCHER;
+        $class = Zapheus::DISPATCHER;
 
         /** @var \Zapheus\Contract\Routing\Dispatcher */
         $dispatch = $this->container->get($class);

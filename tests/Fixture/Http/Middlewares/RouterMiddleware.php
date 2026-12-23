@@ -2,7 +2,7 @@
 
 namespace Zapheus\Fixture\Http\Middlewares;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Contract\Http\Message\Request;
 use Zapheus\Contract\Http\Server\Handler;
 use Zapheus\Contract\Http\Server\Middleware;
@@ -37,7 +37,7 @@ class RouterMiddleware implements Middleware
      */
     public function process(Request $request, Handler $handler)
     {
-        $attribute = Application::ROUTE_ATTRIBUTE;
+        $attribute = Zapheus::ROUTE_ATTRIBUTE;
 
         $path = $request->getUri()->getPath();
 

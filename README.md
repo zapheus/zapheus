@@ -10,12 +10,12 @@ Inspired from PHP frameworks of all shape and sizes, Zapheus is a web applicatio
 
 ``` php
 use Zapheus\Routing\Router;
-use Zapheus\Application;
+use Zapheus\Zapheus;
 
 require 'vendor/autoload.php';
 
 // Initializes the application
-$app = new Application;
+$app = new Zapheus;
 
 // Creates a HTTP route of GET /
 $router = new Router;
@@ -25,7 +25,7 @@ $router->get('/', function ()
     return 'Hello world!';
 });
 
-$app->set(Application::ROUTER, $router);
+$app->set(Zapheus::ROUTER, $router);
 
 // Handles the server request
 echo $app->run();
@@ -41,13 +41,13 @@ $ composer require zapheus/zapheus
 
 ## Basic usage
 
-### Using `Application`
+### Using `Zapheus`
 
 ``` php
 require 'vendor/autoload.php';
 
 // Initializes the application
-$app = new Zapheus\Application;
+$app = new Zapheus\Zapheus;
 
 // Creates a HTTP route of GET /
 $router = new Zapheus\Routing\Router;

@@ -4,16 +4,34 @@ Below are the significant changes when upgrading from specified versions due to 
 
 ## From `v0.1.0` to `v0.2.0`
 
+### Renamed `Application` to `Zapheus`
+
+The `Application` class was renamed to `Zapheus` in `v0.2.0`. Its fully qualified name changed from `Zapheus\Application` to `Zapheus\Zapheus`:
+
+``` diff
+-use Zapheus\Application;
++use Zapheus\Zapheus;
+
+-$app = new Application;
++$app = new Zapheus;
+
+-$app = new Zapheus\Application;
++$app = new Zapheus\Zapheus;
+
+-$app->set(Application::ROUTER, $router);
++$app->set(Zapheus::ROUTER, $router);
+```
+
 ### Removed `Coordinator` and `Middlelayer`
 
-The `Coordinator` and `Middlelayer` classes have been removed. Use `Application` instead with `RoutingProvider` or `ServerProvider`:
+The `Coordinator` and `Middlelayer` classes have been removed. Use `Zapheus` instead with `RoutingProvider` or `ServerProvider`:
 
 ``` diff
 +use Zapheus\Routing\Router;
 +use Zapheus\Routing\RoutingProvider;
 
 -$app = new Coordinator;
-+$app = new Application;
++$app = new Zapheus;
 
 +$router = new Router;
 
@@ -30,7 +48,7 @@ The `Coordinator` and `Middlelayer` classes have been removed. Use `Application`
 +use Zapheus\Http\ServerProvider;
 
 -$app = new Middlelayer;
-+$app = new Application;
++$app = new Zapheus;
 
 +$middlewares = array();
 
@@ -46,21 +64,21 @@ The `Coordinator` and `Middlelayer` classes have been removed. Use `Application`
 
 ### Removed `Ropebridge` and `Mutator`
 
-The `Ropebridge` and `Mutator` / `MutatorInterface` classes have been removed. Use `Application::set` and `Http\Factory\*` instead:
+The `Ropebridge` and `Mutator` / `MutatorInterface` classes have been removed. Use `Zapheus::set` and `Http\Factory\*` instead:
 
 ``` diff
-+use Zapheus\Application;
++use Zapheus\Zapheus;
 +use Zapheus\Contract\Routing\Router as RouterContract;
 
 -$bridge = new Zapheus\Ropebridge;
 -$bridge->set('router', $router);
 -
--$app = new Zapheus\Application;
+-$app = new Zapheus\Zapheus;
 -$app->rope($bridge);
 
-+$app = new Application;
++$app = new Zapheus;
 +
-+$app->set(Application::ROUTER, $router);
++$app->set(Zapheus::ROUTER, $router);
 ```
 
 ``` diff
@@ -81,9 +99,9 @@ The `Ropebridge` and `Mutator` / `MutatorInterface` classes have been removed. U
 +    ->make();
 ```
 
-### API changes to `Application`
+### API changes to `Zapheus`
 
-`Application` now implements `Handler` and `Writable`. The `run` method returns a `Stream` instead of a string, and `getContainer` is now public.
+`Zapheus` now implements `Handler` and `Writable`. The `run` method returns a `Stream` instead of a string, and `getContainer` is now public.
 
 ``` diff
 +use Zapheus\Contract\Http\Message\Response;
@@ -479,7 +497,7 @@ Contract interfaces have been updated to follow [PSR-07 (HTTP Message)](https://
 
 To ensure compatibility with PHP 5.3 and avoid [deprecation warnings](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated) in PHP 8.4, all implicitly nullable type hints (`TypeHint $param = null`) have been removed. Constructor parameters are now provided via setter methods:
 
-`Zapheus\Application`
+`Zapheus\Zapheus`
 
 ``` diff
 -public function __construct(Writable $container = null)

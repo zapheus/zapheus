@@ -2,7 +2,7 @@
 
 namespace Zapheus\Http\Server;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Container\Container;
 use Zapheus\Fixture\Http\Controllers\HailController;
 use Zapheus\Http\Factory\Request;
@@ -42,7 +42,7 @@ class RoutingHandlerTest extends Testcase
 
         $route = new Route('GET', '/', 'Zapheus\Fixture\Http\Controllers\HailController@greet');
 
-        $factory->withAttribute(Application::ROUTE_ATTRIBUTE, $route);
+        $factory->withAttribute(Zapheus::ROUTE_ATTRIBUTE, $route);
 
         $expect = 'Hello, world';
 
@@ -67,7 +67,7 @@ class RoutingHandlerTest extends Testcase
 
         $response = new \Zapheus\Http\Message\Response;
 
-        $container->set(\Zapheus\Application::RESPONSE, $response);
+        $container->set(\Zapheus\Zapheus::RESPONSE, $response);
 
         $this->self = new RoutingHandler($container);
     }

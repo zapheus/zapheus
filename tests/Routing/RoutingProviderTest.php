@@ -2,7 +2,7 @@
 
 namespace Zapheus\Routing;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Container\Container;
 use Zapheus\Provider\Configuration;
 use Zapheus\Testcase;
@@ -36,7 +36,7 @@ class RoutingProviderTest extends Testcase
     {
         $expect = new Route('GET', '/', 'HailController@index');
 
-        $dispatcher = Application::DISPATCHER;
+        $dispatcher = Zapheus::DISPATCHER;
 
         $container = $this->self->register($this->container);
 
@@ -55,11 +55,11 @@ class RoutingProviderTest extends Testcase
     {
         $provider = new RoutingProvider;
 
-        $this->container->set(Application::ROUTER, $this->router);
+        $this->container->set(Zapheus::ROUTER, $this->router);
 
         $expect = new Route('GET', '/', 'HailController@index');
 
-        $dispatcher = Application::DISPATCHER;
+        $dispatcher = Zapheus::DISPATCHER;
 
         $container = $provider->register($this->container);
 
@@ -95,7 +95,7 @@ class RoutingProviderTest extends Testcase
         $expect = $route;
 
         /** @var \Zapheus\Contract\Routing\Dispatcher */
-        $dispatcher = $container->get(Application::DISPATCHER);
+        $dispatcher = $container->get(Zapheus::DISPATCHER);
 
         $actual = $dispatcher->dispatch('GET', '/test');
 

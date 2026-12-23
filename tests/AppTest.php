@@ -1,8 +1,7 @@
 <?php
 
-namespace Zapheus\Application;
+namespace Zapheus;
 
-use Zapheus\Application;
 use Zapheus\Container\Container;
 use Zapheus\Fixture\Http\Controllers\HailController;
 use Zapheus\Fixture\Http\Middlewares\JsonMiddleware;
@@ -23,8 +22,58 @@ use Zapheus\Routing\Router;
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class ApplicationTest extends Testcase
+class AppTest extends Testcase
 {
+    /**
+     * @var \Zapheus\Zapheus
+     */
+    protected $self;
+
+    /**
+     * @param object $instance
+     *
+     * @return false|string
+     */
+    protected function define($instance)
+    {
+        $class = get_class($instance);
+
+        $this->self->set($class, $instance);
+
+        return $class;
+    }
+
+    /**
+     * @param string $method
+     * @param string $uri
+     *
+     * @return \Zapheus\Zapheus
+     */
+    protected function request($method, $uri)
+    {
+        $interface = Zapheus::REQUEST;
+
+        // Simulate data as $_SERVER ----------
+        $server = array('REQUEST_URI' => $uri);
+
+        $server['REQUEST_METHOD'] = $method;
+
+        $server['SERVER_NAME'] = 'roug.in';
+
+        $server['SERVER_PORT'] = '8000';
+        // ------------------------------------
+
+        $factory = new RequestFactory;
+
+        $factory->withServerParams($server);
+
+        $request = $factory->make();
+
+        $this->self->set($interface, $request);
+
+        return $this->self;
+    }
+
     /**
      * @runInSeparateProcess
      *
@@ -39,7 +88,7 @@ class ApplicationTest extends Testcase
         $app = $this->request('POST', '/users/1');
 
         /** @var \Zapheus\Contract\Http\Message\Request */
-        $request = $app->get(Application::REQUEST);
+        $request = $app->get(Zapheus::REQUEST);
 
         $app->handle($request);
     }
@@ -65,7 +114,7 @@ class ApplicationTest extends Testcase
      */
     public function test_passed_if_config_set_with_array()
     {
-        $app = new Application;
+        $app = new Zapheus;
 
         $app->config(array('framework' => 'Zapheus'));
 
@@ -84,9 +133,9 @@ class ApplicationTest extends Testcase
      */
     public function test_passed_if_config_set_with_file_path()
     {
-        $app = new Application;
+        $app = new Zapheus;
 
-        $app->config(__DIR__ . '/../Fixture/Config');
+        $app->config(__DIR__ . '/Fixture/Config');
 
         /** @var \Zapheus\Contract\Provider\Config */
         $config = $app->get(ServerProvider::CONFIG);
@@ -113,7 +162,7 @@ class ApplicationTest extends Testcase
      */
     public function test_passed_if_container_is_set()
     {
-        $app = new Application;
+        $app = new Zapheus;
 
         $container = new Container;
 
@@ -190,7 +239,7 @@ class ApplicationTest extends Testcase
 
         $resolver = new Resolver($app);
 
-        $app->set(Application::RESOLVER, $resolver);
+        $app->set(Zapheus::RESOLVER, $resolver);
 
         $expect = 'Hello, world';
 
@@ -210,7 +259,7 @@ class ApplicationTest extends Testcase
 
         $resolver = new Resolver($app);
 
-        $app->set(Application::RESOLVER, $resolver);
+        $app->set(Zapheus::RESOLVER, $resolver);
 
         $expect = 'Hello, Zapheus';
 
@@ -228,7 +277,7 @@ class ApplicationTest extends Testcase
 
         $app = $this->request('POST', '/users/1');
 
-        $class = Application::REQUEST;
+        $class = Zapheus::REQUEST;
 
         /** @var \Zapheus\Contract\Http\Message\Request */
         $request = $app->get($class);
@@ -259,7 +308,7 @@ class ApplicationTest extends Testcase
      */
     protected function doSetUp()
     {
-        $this->self = new Application;
+        $this->self = new Zapheus;
 
         $routes = array();
 
@@ -308,7 +357,7 @@ class ApplicationTest extends Testcase
         // Initialize the route dispatcher ---
         $dispatch = new Dispatcher($router);
 
-        $class = Application::DISPATCHER;
+        $class = Zapheus::DISPATCHER;
 
         $this->self->set($class, $dispatch);
         // -----------------------------------
@@ -318,7 +367,7 @@ class ApplicationTest extends Testcase
 
         $response = new Response(200, $headers);
 
-        $class = Application::RESPONSE;
+        $class = Zapheus::RESPONSE;
 
         $this->self->set($class, $response);
         // -------------------------------------------------

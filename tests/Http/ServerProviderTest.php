@@ -2,7 +2,7 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Container\Container;
 use Zapheus\Fixture\Http\Middlewares\JsonMiddleware;
 use Zapheus\Fixture\Http\Middlewares\LastMiddleware;
@@ -38,10 +38,10 @@ class ServerProviderTest extends Testcase
         $app = $this->self->register($app);
 
         /** @var \Zapheus\Contract\Http\Server\Dispatcher */
-        $dispatch = $app->get(Application::MIDDLEWARE);
+        $dispatch = $app->get(Zapheus::MIDDLEWARE);
 
         /** @var \Zapheus\Contract\Http\Message\Request */
-        $request = $app->get(Application::REQUEST);
+        $request = $app->get(Zapheus::REQUEST);
 
         $expect = array('application/json');
 

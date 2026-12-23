@@ -2,7 +2,7 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Application;
+use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Provider\Provider;
 use Zapheus\Http\Server\Dispatcher;
@@ -36,7 +36,7 @@ class ServerProvider implements Provider
      */
     public function register(Writable $container)
     {
-        $class = Application::MIDDLEWARE;
+        $class = Zapheus::MIDDLEWARE;
 
         /** @var \Zapheus\Contract\Provider\Config */
         $config = $container->get(Provider::CONFIG);

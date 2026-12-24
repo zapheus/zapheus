@@ -2,18 +2,18 @@
 
 namespace Zapheus\Http\Server;
 
-use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Http\Message\Request;
-use Zapheus\Contract\Http\Server\Handler;
+use Zapheus\Contract\Http\Server\Handler as Contract;
 use Zapheus\Contract\Routing\Route;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class RoutingHandler implements Handler
+class RoutingHandler implements Contract
 {
     /**
      * @var \Zapheus\Contract\Container\Writable

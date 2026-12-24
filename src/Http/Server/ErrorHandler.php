@@ -3,14 +3,14 @@
 namespace Zapheus\Http\Server;
 
 use Zapheus\Contract\Http\Message\Request;
-use Zapheus\Contract\Http\Server\Handler;
+use Zapheus\Contract\Http\Server\Handler as Contract;
 
 /**
  * @package Zapheus
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class ErrorHandler implements Handler
+class ErrorHandler implements Contract
 {
     /**
      * @var string

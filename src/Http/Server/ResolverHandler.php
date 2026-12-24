@@ -2,20 +2,20 @@
 
 namespace Zapheus\Http\Server;
 
-use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Http\Message\Request;
 use Zapheus\Contract\Http\Message\Response;
-use Zapheus\Contract\Http\Server\Handler;
+use Zapheus\Contract\Http\Server\Handler as Contract;
 use Zapheus\Contract\Routing\Route;
-use Zapheus\Routing\Resolver;
+use Zapheus\Routing\Resolver as Resolve;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class ResolverHandler implements Handler
+class ResolverHandler implements Contract
 {
     /**
      * @var \Zapheus\Contract\Container\Writable
@@ -65,7 +65,7 @@ class ResolverHandler implements Handler
         $this->container->set($class, $request);
         // -----------------------------------------
 
-        $resolver = new Resolver($this->container);
+        $resolver = new Resolve($this->container);
 
         $result = $resolver->resolve($this->route);
 

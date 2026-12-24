@@ -3,7 +3,7 @@
 namespace Zapheus\Http\Server;
 
 use Zapheus\Contract\Http\Message\Request;
-use Zapheus\Contract\Http\Server\Handler;
+use Zapheus\Contract\Http\Server\Handler as Contract;
 use Zapheus\Contract\Http\Server\Middleware;
 
 /**
@@ -34,7 +34,7 @@ class Callback implements Middleware
      *
      * @return \Zapheus\Contract\Http\Message\Response
      */
-    public function process(Request $request, Handler $handler)
+    public function process(Request $request, Contract $handler)
     {
         $callback = $this->callback;
 

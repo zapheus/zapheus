@@ -2,11 +2,11 @@
 
 namespace Zapheus\Http\Server;
 
-use Zapheus\Zapheus;
 use Zapheus\Container\Container;
 use Zapheus\Fixture\Http\Controllers\HailController;
 use Zapheus\Http\Factory\Request;
 use Zapheus\Routing\Route;
+use Zapheus\Zapheus;
 use Zapheus\Testcase;
 
 /**

@@ -2,10 +2,10 @@
 
 namespace Zapheus\Routing;
 
-use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Provider\Provider;
 use Zapheus\Contract\Routing\Router as Contract;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus

@@ -2,10 +2,10 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Provider\Provider;
 use Zapheus\Http\Server\Dispatcher;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus

@@ -2,12 +2,12 @@
 
 namespace Zapheus\Http;
 
-use Zapheus\Zapheus;
 use Zapheus\Contract\Container\Writable;
 use Zapheus\Contract\Provider\Provider;
 use Zapheus\Http\Factory\File;
 use Zapheus\Http\Factory\Request;
 use Zapheus\Http\Factory\Response;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus

@@ -2,12 +2,12 @@
 
 namespace Zapheus\Fixture\Http\Middlewares;
 
-use Zapheus\Zapheus;
 use Zapheus\Contract\Http\Message\Request;
 use Zapheus\Contract\Http\Server\Handler;
 use Zapheus\Contract\Http\Server\Middleware;
 use Zapheus\Contract\Routing\Dispatcher;
 use Zapheus\Http\Factory\Request as RequestFactory;
+use Zapheus\Zapheus;
 
 /**
  * @package Zapheus

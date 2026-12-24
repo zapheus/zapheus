@@ -125,7 +125,7 @@ $container = $provider->register(new ZapheusContainer);
 $laravel = $container->get(Container::class);
 ```
 
-## Upgrade Guide
+## Upgrade guide
 
 As Zapheus is evolving as a micro-framework, there might be some breaking changes in its internal code during development. The said changes can be found in [UPGRADING][link-upgrading].
 

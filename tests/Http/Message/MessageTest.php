@@ -87,7 +87,7 @@ class MessageTest extends Testcase
 
         $this->self->withHeader('names', array('Rougin'));
 
-        $this->self->withAddedHeader('names', 'Royce');
+        $this->self->withAddedHeader('names', array('Royce'));
 
         $actual = $this->self->make()->getHeader('names');
 

@@ -52,10 +52,7 @@ class Loader
 
         $items = glob($path . '/*');
 
-        if (! is_array($items))
-        {
-            return $result;
-        }
+        $items = is_array($items) ? $items : array();
 
         foreach ($items as $file)
         {

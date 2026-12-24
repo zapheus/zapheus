@@ -6,7 +6,7 @@ use Zapheus\Container\ReflectionContainer;
 use Zapheus\Contract\Container\Container;
 use Zapheus\Contract\Http\Message\Request;
 use Zapheus\Contract\Http\Server\Dispatcher as Contract;
-use Zapheus\Contract\Http\Server\Handler;
+use Zapheus\Contract\Http\Server\Handler as Handle;
 
 /**
  * @package Zapheus
@@ -16,9 +16,14 @@ use Zapheus\Contract\Http\Server\Handler;
 class Dispatcher implements Contract
 {
     /**
-     * @var \Zapheus\Contract\Container\Container|null
+     * @var \Zapheus\Contract\Container\Container
      */
-    protected $container = null;
+    protected $container;
+
+    /**
+     * @var \Zapheus\Http\Server\Resolver
+     */
+    protected $resolver;
 
     /**
      * @var \Zapheus\Contract\Http\Server\Middleware[]
@@ -30,7 +35,11 @@ class Dispatcher implements Contract
      */
     public function __construct(array $stack = array())
     {
-        $this->stack = $stack;
+        $this->container = new ReflectionContainer;
+
+        $this->resolver = new Resolver($this->container);
+
+        $this->setStack($stack);
     }
 
     /**
@@ -42,9 +51,7 @@ class Dispatcher implements Contract
      */
     public function dispatch(Request $request)
     {
-        $resolved = $this->resolve(0);
-
-        return $resolved->handle($request);
+        return $this->process($request, new ErrorHandler);
     }
 
     /**
@@ -54,26 +61,17 @@ class Dispatcher implements Contract
      */
     public function getContainer()
     {
-        if (! $this->container)
-        {
-            return new ReflectionContainer;
-        }
-
         return $this->container;
     }
 
     /**
-     * Adds a new middleware to the stack.
+     * Returns the list of added middlewares.
      *
-     * @param mixed $middleware
-     *
-     * @return self
+     * @return \Zapheus\Contract\Http\Server\Middleware[]
      */
-    public function pipe($middleware)
+    public function getStack()
     {
-        $this->stack[] = $this->transform($middleware);
-
-        return $this;
+        return $this->stack;
     }
 
     /**
@@ -84,15 +82,37 @@ class Dispatcher implements Contract
      *
      * @return \Zapheus\Contract\Http\Message\Response
      */
-    public function process(Request $request, Handler $handler)
+    public function process(Request $request, Handle $handler)
     {
-        $this->stack[] = new LastMiddleware($handler);
+        $next = new Handler($this->stack, $handler);
 
-        $response = $this->dispatch($request);
+        return $next->handle($request);
+    }
 
-        unset($this->stack[count($this->stack) - 1]);
+    /**
+     * Adds a new middleware to the end of the stack.
+     *
+     * @param mixed $middleware
+     *
+     * @return self
+     */
+    public function push($middleware)
+    {
+        if (! is_array($middleware))
+        {
+            $item = $this->resolver->resolve($middleware);
 
-        return $response;
+            $this->stack[] = $item;
+
+            return $this;
+        }
+
+        foreach ($middleware as $item)
+        {
+            $this->push($item);
+        }
+
+        return $this;
     }
 
     /**
@@ -106,53 +126,31 @@ class Dispatcher implements Contract
     {
         $this->container = $container;
 
+        $this->resolver->setContainer($container);
+
         return $this;
     }
 
     /**
-     * Resolves the whole stack through its index.
+     * Sets a new stack of middlewares.
      *
-     * @param integer $index
+     * @param mixed[] $stack
      *
-     * @return \Zapheus\Contract\Http\Server\Handler
+     * @return self
      */
-    protected function resolve($index)
+    public function setStack($stack)
     {
-        if (! isset($this->stack[$index]))
+        $result = array();
+
+        foreach ($stack as $item)
         {
-            return new ErrorHandler;
+            $item = $this->resolver->resolve($item);
+
+            $result[] = $item;
         }
 
-        $next = $this->resolve($index + 1);
+        $this->stack = $result;
 
-        $item = $this->transform($this->stack[$index]);
-
-        return new NextHandler($item, $next);
-    }
-
-    /**
-     * Transforms the specified input into a middleware.
-     *
-     * @param mixed $middleware
-     *
-     * @return \Zapheus\Contract\Http\Server\Middleware
-     */
-    protected function transform($middleware)
-    {
-        if (is_string($middleware))
-        {
-            $app = $this->getContainer();
-
-            /** @var \Zapheus\Contract\Http\Server\Middleware */
-            return $app->get($middleware);
-        }
-
-        if (is_callable($middleware))
-        {
-            return new ClosureMiddleware($middleware);
-        }
-
-        /** @var \Zapheus\Contract\Http\Server\Middleware */
-        return $middleware;
+        return $this;
     }
 }

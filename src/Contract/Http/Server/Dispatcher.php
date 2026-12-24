@@ -21,11 +21,27 @@ interface Dispatcher extends Middleware
     public function dispatch(Request $request);
 
     /**
-     * Adds a new middleware to the stack.
+     * Returns the list of added middlewares.
+     *
+     * @return \Zapheus\Contract\Http\Server\Middleware[]
+     */
+    public function getStack();
+
+    /**
+     * Adds a new middleware to the end of the stack.
      *
      * @param mixed $middleware
      *
      * @return self
      */
-    public function pipe($middleware);
+    public function push($middleware);
+
+    /**
+     * Sets a new stack of middlewares.
+     *
+     * @param mixed[] $stack
+     *
+     * @return self
+     */
+    public function setStack($stack);
 }

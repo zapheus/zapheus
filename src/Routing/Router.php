@@ -5,7 +5,7 @@ namespace Zapheus\Routing;
 use Zapheus\Contract\Http\Server\Middleware;
 use Zapheus\Contract\Routing\Route as RouteContract;
 use Zapheus\Contract\Routing\Router as Contract;
-use Zapheus\Http\Server\ClosureMiddleware;
+use Zapheus\Http\Server\Callback;
 
 /**
  * @package Zapheus
@@ -267,7 +267,7 @@ class Router implements Contract
 
             if (is_callable($item))
             {
-                $new = new ClosureMiddleware($item);
+                $new = new Callback($item);
 
                 $temp[] = $new;
             }

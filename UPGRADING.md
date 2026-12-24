@@ -595,6 +595,37 @@ $dispatch->setContainer($container);
 +public function setMessage($message)
 ```
 
+### Reworked `Http\Server` middleware
+
+The `Dispatcher` now resolves its stack through a `Resolver` and dispatches it through a `Handler`. The `pipe` method was renamed to `push` with `getStack` and `setStack` added:
+
+``` diff
+ use Zapheus\Http\Server\Dispatcher;
+ use Zapheus\Http\Server\Dispatcher as Contract;
+
+ $dispatch = new Dispatcher;
+
+ $json = new JsonMiddleware;
+
+-$dispatch->pipe($json);
++$dispatch->push($json);
+
+ $items = array($json, new LastMiddleware);
+
+-$dispatch->pipe($items);
++$dispatch->setStack($items);
+```
+
+The `NextHandler`, `LastMiddleware`, and `ClosureMiddleware` classes were replaced with `Handler`, `Resolver`, and `Callback`:
+
+``` diff
+-use Zapheus\Http\Server\ClosureMiddleware;
++use Zapheus\Http\Server\Callback;
+
+-$middleware = new ClosureMiddleware($callback);
++$middleware = new Callback($callback);
+```
+
 ### Removed `Route::result` method
 
 The static `Route::result` method has been removed. Use `Dispatcher::dispatch` directly:

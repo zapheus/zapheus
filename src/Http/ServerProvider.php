@@ -46,9 +46,11 @@ class ServerProvider implements Provider
         /** @var \Zapheus\Contract\Http\Server\Middleware[] */
         $items = $config->get('app.middlewares', $items);
 
-        $dispatch = new Dispatcher($items);
+        $dispatch = new Dispatcher;
 
         $dispatch = $dispatch->setContainer($container);
+
+        $dispatch = $dispatch->setStack($items);
 
         return $container->set($class, $dispatch);
     }

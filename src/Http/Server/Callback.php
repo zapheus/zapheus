@@ -11,19 +11,19 @@ use Zapheus\Contract\Http\Server\Middleware;
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class LastMiddleware implements Middleware
+class Callback implements Middleware
 {
     /**
-     * @var \Zapheus\Contract\Http\Server\Handler
+     * @var callable
      */
-    protected $handler;
+    protected $callback;
 
     /**
-     * @param \Zapheus\Contract\Http\Server\Handler $handler
+     * @param callable $callback
      */
-    public function __construct(Handler $handler)
+    public function __construct($callback)
     {
-        $this->handler = $handler;
+        $this->callback = $callback;
     }
 
     /**
@@ -36,6 +36,9 @@ class LastMiddleware implements Middleware
      */
     public function process(Request $request, Handler $handler)
     {
-        return $this->handler->handle($request);
+        $callback = $this->callback;
+
+        /** @var \Zapheus\Contract\Http\Message\Response */
+        return $callback($request, $handler);
     }
 }

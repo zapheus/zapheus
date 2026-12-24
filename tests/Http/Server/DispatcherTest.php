@@ -42,7 +42,7 @@ class DispatcherTest extends Testcase
      */
     public function test_passed_if_closure_middleware_dispatches()
     {
-        $this->self->pipe(function ($request, $next)
+        $this->self->push(function ($request, $next)
         {
             /** @var \Zapheus\Contract\Http\Message\Response */
             /** @phpstan-ignore-next-line */
@@ -62,7 +62,7 @@ class DispatcherTest extends Testcase
             return $maker->withBody($stream)->make();
         });
 
-        $this->self->pipe(function ($request, $next)
+        $this->self->push(function ($request, $next)
         {
             /** @var \Zapheus\Contract\Http\Message\Response */
             /** @phpstan-ignore-next-line */
@@ -73,7 +73,7 @@ class DispatcherTest extends Testcase
             return $response;
         });
 
-        $this->self->pipe(new FixtureLastMiddleware);
+        $this->self->push(new FixtureLastMiddleware);
 
         $expect = 'Hello world';
 
@@ -95,7 +95,7 @@ class DispatcherTest extends Testcase
 
         $last = 'Zapheus\Fixture\Http\Middlewares\LastMiddleware';
 
-        $this->self->pipe($last);
+        $this->self->push($last);
 
         $expect = array('application/json');
 
@@ -109,15 +109,55 @@ class DispatcherTest extends Testcase
     /**
      * @return void
      */
+    public function test_passed_if_container_is_returned()
+    {
+        $expect = 'Zapheus\Contract\Container\Container';
+
+        $actual = $this->self->getContainer();
+
+        $this->assertInstanceOf($expect, $actual);
+    }
+
+    /**
+     * @return void
+     */
     public function test_passed_if_middleware_dispatches()
     {
-        $this->self->pipe(new FixtureLastMiddleware);
+        $this->self->push(new FixtureLastMiddleware);
 
         $expect = array('application/json');
 
         $response = $this->self->dispatch($this->request);
 
         $actual = $response->getHeader('Content-Type');
+
+        $this->assertEquals($expect, $actual);
+    }
+
+    /**
+     * @return void
+     */
+    public function test_passed_if_middlewares_are_pushed()
+    {
+        $this->self->push(array(new FixtureLastMiddleware));
+
+        $expect = array('application/json');
+
+        $response = $this->self->dispatch($this->request);
+
+        $actual = $response->getHeader('Content-Type');
+
+        $this->assertEquals($expect, $actual);
+    }
+
+    /**
+     * @return void
+     */
+    public function test_passed_if_stack_is_returned()
+    {
+        $expect = 1;
+
+        $actual = count($this->self->getStack());
 
         $this->assertEquals($expect, $actual);
     }
@@ -129,7 +169,7 @@ class DispatcherTest extends Testcase
     {
         $last = 'Zapheus\Fixture\Http\Middlewares\LastMiddleware';
 
-        $this->self->pipe($last);
+        $this->self->push($last);
 
         $expect = array('application/json');
 
